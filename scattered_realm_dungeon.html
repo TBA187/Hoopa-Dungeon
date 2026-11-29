@@ -2221,6 +2221,40 @@ body:not([data-page="guide"]) .guide-mobile-bar{display:none!important}
   .guide-mobile-toggle,.guide-mobile-toggle svg,.guide-mobile-menu a{transition:none}
 }
 
+/* Realm boss room: scouted minion groups and boss team. */
+.boss-room-title{display:flex;align-items:center;gap:12px}
+.boss-room-title .boss-title-sprite{width:44px;height:44px;flex:0 0 44px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.boss-room-title span{min-width:0}
+section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
+.boss-room-label{display:flex;align-items:center;gap:6px;margin:0 0 10px;color:#e6edfb;font-size:17px;font-weight:850;letter-spacing:-.01em}
+.boss-room-label .boss-title-sprite{width:38px;height:38px;flex:0 0 38px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3))}
+.boss-room-sep{height:0;margin:18px 0 16px;border:0;border-top:1px solid #2d3c56}
+.boss-room-grid{display:grid;gap:10px}
+.boss-room-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.boss-room-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.boss-room-enc{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:12px 14px 14px;overflow:hidden}
+.boss-room-enc .enc-lead{display:flex;align-items:center;justify-content:flex-start;gap:3px;min-width:0;white-space:normal}
+.boss-room-enc .party{display:grid;grid-template-columns:max-content;justify-content:start;gap:6px;width:100%;max-width:100%}
+.boss-room-enc .mon{align-self:stretch;align-items:flex-start;text-align:left;max-width:100%;padding:6px 13px}
+.boss-room-enc.is-boss .party{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;gap:8px}
+.pos-note{color:#8da2c8;font-weight:700;font-size:.85em;white-space:nowrap}
+.boss-room-enc .enc-lead .lead{white-space:normal;overflow-wrap:normal;line-height:1.25}
+.boss-mon-ability{margin-top:4px}
+.boss-mon-ability .mon-tag{font-size:10px}
+@container (max-width:560px){
+  .boss-room-grid.cols-3{grid-template-columns:1fr}
+}
+@container (max-width:440px){
+  .boss-room-grid.cols-3,.boss-room-grid.cols-2{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  section.boss-room-card{padding:12px 12px 14px}
+  .boss-room-title .boss-title-sprite{width:36px;height:36px;flex-basis:36px}
+  .boss-room-label{font-size:16px}
+  .boss-room-sep{margin:14px 0 12px}
+  .boss-room-enc{padding:11px 12px 12px}
+  .boss-room-enc.is-boss .party{grid-auto-flow:row;grid-template-columns:max-content;grid-auto-columns:auto}
+}
 </style>
 </head>
 <body>
@@ -2596,7 +2630,7 @@ const detailOverrides=new Map();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const POKEMON_DEX={
- 'Aegislash':681,'Aggron':306,'Arcanine':59,'Banette':354,'Blaziken':257,'Beheeyem':606,'Bronzong':437,'Camerupt':323,'Chimecho':358,'Clawitzer':693,'Claydol':344,'Cloyster':91,'Crawdaunt':342,'Crobat':169,'Darmanitan':555,'Dialga':483,'Gardevoir':282,'Golbat':42,'Golem':76,'Graveler':75,'Groudon':383,'Gyarados':130,'Heatmor':631,'Hoopa':10086,'Houndoom':229,'Jellicent':593,'Jynx':124,'Kingdra':230,'Klefki':707,'Kyogre':382,'Lapras':131,'Lunatone':337,'Magcargo':219,'Magmortar':467,'Magnezone':462,'Mawile':303,'Milotic':350,'Mismagius':429,'Mr. Mime':122,'Ninetales':38,'Octillery':224,'Palkia':484,'Politoed':186,'Probopass':476,'Rapidash':78,'Relicanth':369,'Reuniclus':579,'Rhyperior':464,'Sigilyph':561,'Skarmory':227,'Solrock':338,'Starmie':121,'Steelix':208,'Tentacruel':73,'Torkoal':324
+ 'Aegislash':681,'Alakazam':65,'Sharpedo':319,'Metagross':376,'Aggron':306,'Arcanine':59,'Banette':354,'Blaziken':257,'Beheeyem':606,'Bronzong':437,'Camerupt':323,'Chimecho':358,'Clawitzer':693,'Claydol':344,'Cloyster':91,'Crawdaunt':342,'Crobat':169,'Darmanitan':555,'Dialga':483,'Gardevoir':282,'Golbat':42,'Golem':76,'Graveler':75,'Groudon':383,'Gyarados':130,'Heatmor':631,'Hoopa':10086,'Houndoom':229,'Jellicent':593,'Jynx':124,'Kingdra':230,'Klefki':707,'Kyogre':382,'Lapras':131,'Lunatone':337,'Magcargo':219,'Magmortar':467,'Magnezone':462,'Mawile':303,'Milotic':350,'Mismagius':429,'Mr. Mime':122,'Ninetales':38,'Octillery':224,'Palkia':484,'Politoed':186,'Probopass':476,'Rapidash':78,'Relicanth':369,'Reuniclus':579,'Rhyperior':464,'Sigilyph':561,'Skarmory':227,'Solrock':338,'Starmie':121,'Steelix':208,'Tentacruel':73,'Torkoal':324
 };
 const SPRITE_ROOT='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 function spriteUrl(name){const id=POKEMON_DEX[name];return id?`${SPRITE_ROOT}${id}.png`:''}
@@ -2985,6 +3019,12 @@ function expandAllButtonHtml(enabled){
  const tooltip=isOpen?'Collapse and hide all Pokémon moves, abilities, notes, etc.':'Expand and show all available Pokémon moves, abilities, notes, etc.';
  return `<button type="button" class="expand-all-btn" aria-pressed="${isOpen}" title="${esc(tooltip)}"><span class="toggle-sign" aria-hidden="true"></span><span class="expand-all-label">${isOpen?'Collapse Details':'Expand Details'}</span></button>`;
 }
+function minionLabelParts(e){
+ const words=String(e.label||'').trim().split(/\s+/).filter(Boolean);
+ return {name:prettyPokemonName(words[0]||''),loc:locationNoteLabel(words.slice(1).join(' '))};
+}
+function minionTitle(e){return minionLabelParts(e).name}
+function minionLoc(e){const l=minionLabelParts(e).loc;return l?` <span class="pos-note">(${esc(l)})</span>`:''}
 function encHtml(e,r,room,searchMode=false,repeatedBadges=null){
  const ctx=e.context?`<span class="badge ctx">${esc(locationNoteLabel(e.context))}</span>`:'';
  const where=searchMode?`<span class="badge ctx">${esc(r.realm)} · R${room.number}</span>`:'';
@@ -3000,7 +3040,7 @@ function encHtml(e,r,room,searchMode=false,repeatedBadges=null){
  const strategyHtml=strategy?`<div class="enc-strategy"><span class="strat-label">Suggested Pokémon &amp; Moves</span><span class="strategy">${esc(strategy)}</span></div>`:'';
  const button=canExpand?`<button type="button" class="enc-details-toggle" aria-expanded="${expanded}" title="${expanded?'Hide':'Show'} Pokémon moves, abilities, and notes"><span class="toggle-sign" aria-hidden="true"></span><span>Details</span></button>`:'';
  const notes=e.suffix?`<div class="enc-notes-reveal" aria-hidden="${!expanded}"><div class="enc-notes-inner"><span class="detail-label">Note</span><span>${esc(e.suffix)}</span></div></div>`:'';
- return `<article class="enc ${expanded?'is-expanded':''}" data-enc-id="${id}"><div class="enc-row"><div class="enc-titlebar"><div class="enc-lead"><span class="enc-index">${index}.</span>${spriteImg(leadPokemon,'enc-lead-sprite')}<div><div class="enc-name-row"><span class="lead">${esc(e.label)} Minion</span>${repeatBadge}${ctx}</div>${where?`<div class="meta">${where}</div>`:''}</div></div></div><div class="party">${mons}</div>${button}</div>${strategyHtml}${notes}</article>`;
+ return `<article class="enc ${expanded?'is-expanded':''}" data-enc-id="${id}"><div class="enc-row"><div class="enc-titlebar"><div class="enc-lead"><span class="enc-index">${index}.</span>${spriteImg(leadPokemon,'enc-lead-sprite')}<div><div class="enc-name-row"><span class="lead">${esc(minionTitle(e))} Minion${minionLoc(e)}</span>${repeatBadge}${ctx}</div>${where?`<div class="meta">${where}</div>`:''}</div></div></div><div class="party">${mons}</div>${button}</div>${strategyHtml}${notes}</article>`;
 }
 function setCardExpanded(card,expanded){
  const toggle=card.querySelector('.enc-details-toggle');
@@ -3027,8 +3067,44 @@ function renderSearch(){
  for(const r of DATA.realms)for(const room of r.rooms)for(const e of room.encounters){if(allSearchText(r,room,e).includes(q))hits.push([r,room,e]);}
  $('#main').innerHTML=`<div class="panel realm-head"><div><h2 class="search-title">Search results</h2><div class="search-sub">${hits.length} encounter${hits.length===1?'':'s'} matching “${esc(state.query)}” across all four realms.</div></div><div class="offset">${isManualPosition()?`<b>${ordinal(state.position)} realm</b><span>Manual level offset +${offset()}</span>`:`<b>Auto levels</b><span>By realm completion order</span>`}</div></div><div class="room-head"><div><h3>Matching Enemy Minions</h3><div class="room-desc">Suggestions are always visible; expand only moves, abilities and notes.</div></div>${expandAllButtonHtml(hits.some(x=>hasEncounterDetails(x[2])))}</div><div class="encounters">${hits.map(x=>encHtml(x[2],x[0],x[1],true)).join('')||'<div class="panel empty">No matching encounters.</div>'}</div>`;
 }
+const REALM_BOSS_ROOMS={
+ fire:{minions:[
+  {pos:'Right',mons:[['Torkoal',24],['Houndoom',25]]},
+  {pos:'South Mid',mons:[['Crobat',22],['Rhyperior',23],['Crobat',21]]},
+  {pos:'Left',mons:[['Ninetales',24,'Drought'],['Arcanine',26,'Intimidate']]}
+ ],boss:[['Camerupt',27],['Groudon',30]]},
+ water:{minions:[
+  {pos:'Top Left',mons:[['Crawdaunt',22],['Crobat',21]]},
+  {pos:'Top Right',mons:[['Clawitzer',26]]},
+  {pos:'Bottom Left',mons:[['Lapras',24],['Octillery',25]]},
+  {pos:'Bottom Right',mons:[['Politoed',24,'Drizzle'],['Kingdra',26]]}
+ ],boss:[['Sharpedo',27],['Kyogre',30]]},
+ psychic:{minions:[
+  {pos:'Left',mons:[['Mismagius',22],['Bronzong',23],['Banette',21]]},
+  {pos:'South Mid',mons:[['Mr. Mime',24],['Sigilyph',26]]},
+  {pos:'Right',mons:[['Lunatone',24],['Solrock',25]]}
+ ],boss:[['Alakazam',27],['Palkia',30]]},
+ steel:{minions:[
+  {pos:'Left',mons:[['Steelix',22],['Golem',23],['Aggron',21]]},
+  {pos:'South Mid',mons:[['Klefki',24],['Aegislash',26]]},
+  {pos:'Right',mons:[['Probopass',24],['Skarmory',25]]}
+ ],boss:[['Metagross',27],['Dialga',30]]}
+};
+function bossMonHtml(m){
+ const [name,level,ability]=m;
+ const tag=ability?`<div class="boss-mon-ability"><span class="mon-tag"><span class="mon-tag-kind">Ability</span>${esc(ability)}</span></div>`:'';
+ return `<div class="mon"><div class="mon-top">${spriteImg(name)}<span class="n">${esc(name)}</span><span class="lvl"><span class="actual">Lv ${level+offset()}</span></span></div>${tag}</div>`;
+}
+function bossRoomCardHtml(title,mons,leadName,cls=''){
+ const head=title?`<div class="enc-lead">${spriteImg(leadName,'enc-lead-sprite')}<span class="lead">${title}</span></div>`:'';
+ return `<article class="enc boss-room-enc ${cls}">${head}<div class="party">${mons.map(bossMonHtml).join('')}</div></article>`;
+}
 function renderRealmBossRoom(r){
- $('#main').innerHTML=`<div class="room-head"><div><h3>Boss Room — ${esc(r.area)}</h3><div class="room-desc">Boss encounter details</div></div></div><section class="panel boss-room-card"><div class="boss-room-hero">${spriteImg(r.boss,'realm-sprite')}<div><h3>${esc(r.boss)}</h3><div class="room-desc">${esc(r.realm)} boss</div></div></div><div class="placeholder-stack"><div class="placeholder-box"><b>Pokémon:</b> Placeholder — boss team information will be added later.</div><div class="placeholder-box"><b>Suggested Pokémon &amp; Moves:</b> Placeholder — strategy will be added later.</div></div></section>`;
+ const d=REALM_BOSS_ROOMS[r.element]||{minions:[],boss:[]};
+ const cols=d.minions.length===4?2:3;
+ const minions=d.minions.map(g=>bossRoomCardHtml(`${esc(g.mons[0][0])} Minion <span class="pos-note">(${esc(g.pos)})</span>`,g.mons,g.mons[0][0])).join('');
+ const boss=d.boss.length?`<div class="boss-room-label">${spriteImg(r.boss,'boss-title-sprite')}<span>${esc(r.boss)} Boss</span></div>${bossRoomCardHtml('',d.boss,r.boss,'is-boss')}`:'';
+ $('#main').innerHTML=`<div class="room-head"><div><h3 class="boss-room-title">${spriteImg(r.boss,'boss-title-sprite')}<span>Boss Room — ${esc(r.area)}</span></h3><div class="room-desc">First defeat the minions, then battle ${esc(r.boss)}.</div></div></div><section class="panel boss-room-card"><div class="boss-room-label">Minions</div><div class="boss-room-grid cols-${cols}">${minions}</div><hr class="boss-room-sep">${boss}</section>`;
 }
 function finalBossTeamHtml(name,isHoopa){
  const members=finalBossMembers(name);
