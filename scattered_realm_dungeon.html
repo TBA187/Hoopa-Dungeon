@@ -591,29 +591,6 @@ footer{
 .final-boss-head h3{margin:0;}
 .final-boss-head p{margin:2px 0 0;color:var(--muted)}
 
-.final-lorem{margin:0 0 12px;color:#b3bfd1}
-
-.final-boss-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-}
-
-.boss-field{
-  border:1px solid #31405f;
-  background:#0c111e;
-}
-
-.boss-field span{
-  display:block;
-  margin-bottom:4px;
-  color:#8fa1be;
-  text-transform:uppercase;
-  letter-spacing:.09em;
-  font-weight:850;
-}
-
-.boss-field strong{color:#eef3ff;}
-
 .final-groudon{border-top:3px solid var(--fire)}
 .final-kyogre{border-top:3px solid var(--water)}
 .final-palkia{border-top:3px solid var(--psychic)}
@@ -638,9 +615,6 @@ footer{
 
 }
 
-@media(max-width:700px){
-  .final-boss-layout{grid-template-columns:1fr}
-}
 
 @media(max-width:520px){
   .stats{grid-template-columns:1fr 1fr}
@@ -793,7 +767,7 @@ footer{
 .boss-room-card{padding:16px;scroll-margin-top:140px}
 .placeholder-stack{margin-top:10px;gap:9px}
 .placeholder-box{padding:11px 13px;font-size:13px}
-.boss-intro{padding:16px 19px;margin-bottom:11px}
+.boss-intro{padding:16px 19px;margin-bottom:25px}
 .boss-intro h2{gap:10px;font-size:24px}
 .boss-intro h2 img{width:45px;height:45px}
 .boss-intro p{margin:5px 0 0;font-size:13px}
@@ -802,10 +776,6 @@ footer{
 .final-boss-head img,.final-hoopa .final-boss-head img{width:54px;height:54px}
 .final-boss-head h3{font-size:22px;line-height:1.2}
 .final-boss-head p{font-size:12px}
-.final-boss-layout{gap:10px;align-items:stretch}
-.boss-field{padding:10px 12px;border-radius:9px}
-.boss-field span{font-size:10px}
-.boss-field strong{font-size:14px}
 @media(max-width:1200px){
   .enc-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
   .enc-row .party{grid-column:1/-1;grid-row:2}
@@ -844,7 +814,6 @@ footer{
   .enc-lead{white-space:normal}
   .enc-lead .lead{white-space:normal;overflow-wrap:break-word}
   .enc-name-row{flex-wrap:wrap}
-  .final-boss-layout{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .wrap{padding:0 12px}
@@ -1123,7 +1092,7 @@ footer{
   --boss-highlight-background:linear-gradient(180deg,rgba(51,39,83,.98),rgba(29,24,51,.96));
   --boss-highlight-ring:rgba(165,143,255,.6);
   --boss-highlight-glow:rgba(142,125,255,.35);
-  margin-bottom:18px;
+  margin-bottom:25px;
 }
 .final-boss-section:last-child{margin-bottom:0}
 .final-groudon{--boss-color:var(--fire);--boss-rgb:255,120,95}
@@ -1135,13 +1104,6 @@ footer{
   --boss-highlight-ring:rgba(var(--boss-rgb),.6);
   --boss-highlight-glow:rgba(var(--boss-rgb),.35);
 }
-.final-hoopa .boss-field{border-color:rgba(179,166,255,.35)}
-.boss-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
-.boss-team-mon{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;border:1px solid #33415f;border-radius:8px;background:#0b111e}
-.boss-team-copy b{display:block;font-size:13px;line-height:1.25;color:var(--text);}
-.boss-field .boss-team-level{display:block;color:#d6e3f7;font-size:12px;line-height:1.2;font-weight:800;text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
-.boss-team-note{margin:9px 0 0;color:var(--warn);font-size:11px;line-height:1.4}
-
 /* Center against the whole banner, not its asymmetrically padded content area. */
 @media(min-width:1101px){
   .hero .stats{position:absolute;top:50%;right:max(30px,calc((100vw - 1400px)/2 + 30px));transform:translateY(-50%);width:355px;margin:0}
@@ -1156,9 +1118,6 @@ footer{
   .quick-nav-scroll.is-final .nav-level-controls{grid-column:1;grid-row:3;justify-self:stretch;justify-content:space-between;width:100%;gap:8px}
   .boss-round-controls .tool-label{font-size:10px}
   .boss-round-controls .seg button{padding:7px;font-size:11px}
-}
-@media(max-width:365px){
-  .boss-team{grid-template-columns:1fr}
 }
 
 /* Run tracking: scoped additions preserve the existing guide presentation. */
@@ -1480,10 +1439,6 @@ body:not([data-page="guide"]) .guide-back-top{display:none}
 .run-info-button,.label-info-button{cursor:help}
 .boss-collapse-arrow{display:block;width:12px;height:12px;pointer-events:none;transition:transform .18s ease}
 .boss-collapse-toggle[aria-expanded="true"] .boss-collapse-arrow{transform:rotate(180deg)}
-.boss-team{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-.boss-team-copy{display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.boss-team-copy b{white-space:nowrap;overflow-wrap:normal}
-.boss-field .boss-team-level{flex:0 0 auto;margin:0 0 0 auto;white-space:nowrap}
 .guide-index-links a[href="#guide-how-to"]{white-space:nowrap}
 @media(min-width:901px){
  .guide-shell{grid-template-columns:minmax(260px,max-content) minmax(0,1fr)}
@@ -1739,9 +1694,32 @@ section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
 .boss-room-enc .mon{align-self:stretch;align-items:flex-start;text-align:left;max-width:100%;padding:6px 13px}
 .boss-room-enc.is-boss .party{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;gap:8px}
 .pos-note{color:#8da2c8;font-weight:700;font-size:.85em;white-space:nowrap}
+.final-boss-lineup{container-type:inline-size}
+.final-boss-head h3 .pos-note{font-size:.78em}
+.final-round-picker{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;margin-top:4px;color:var(--muted);font-size:clamp(11px,.25vw + 10px,12px)}
+.final-round-dot{color:var(--muted)}
+.final-round-btn{padding:0;border:0;background:none;color:var(--muted);font:inherit;line-height:1.4;cursor:pointer;text-decoration:underline transparent;text-decoration-thickness:2px;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+.final-round-btn:hover{color:#e6edfb;text-decoration-color:#59688a}
+.final-round-btn.active{color:#eef3ff;font-weight:bold;text-decoration-color:#9083ea}
+.final-round-btn:focus-visible{outline:2px solid var(--hoopa);outline-offset:2px;border-radius:3px}
+/* Final Boss Room text shrinks smoothly on smaller screens (max = desktop size). */
+section.boss-intro h2{font-size:clamp(19px,1.25vw + 15px,24px)}
+section.boss-intro p,.boss-intro-list{font-size:clamp(12px,.25vw + 11px,13px)}
+.final-boss-section .final-boss-head h3{font-size:clamp(17px,1.25vw + 13px,22px)}
+.final-boss-section .final-boss-head img{width:clamp(42px,3.5vw + 29px,54px);height:clamp(42px,3.5vw + 29px,54px)}
+.final-boss-lineup .boss-room-label{font-size:clamp(14px,.8vw + 11px,17px)}
+.final-boss-lineup .boss-room-label .boss-title-sprite{width:clamp(30px,2vw + 23px,38px);height:clamp(30px,2vw + 23px,38px);flex-basis:auto}
+.final-boss-lineup .boss-room-enc .enc-lead .lead{font-size:clamp(13.5px,.7vw + 11px,16px)}
+.final-boss-lineup .boss-room-enc .mon .n{font-size:clamp(11.5px,.4vw + 10px,13px)}
+.final-boss-lineup .boss-room-enc .mon .lvl,.final-boss-lineup .boss-room-enc .mon .lvl .actual{font-size:clamp(11px,.3vw + 10px,12px)}
+.boss-intro-list{margin:5px 0 0;padding-left:20px;color:var(--muted);font-size:13px}
+.boss-intro-list li+li{margin-top:4px}
 .boss-room-enc .enc-lead .lead{white-space:normal;overflow-wrap:normal;line-height:1.25}
 .boss-mon-ability{margin-top:4px}
 .boss-mon-ability .mon-tag{font-size:10px}
+@container (min-width:561px) and (max-width:740px){
+  .final-boss-lineup .boss-room-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @container (max-width:560px){
   .boss-room-grid.cols-3{grid-template-columns:1fr}
 }
@@ -1866,8 +1844,7 @@ section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
     <details class="guide-details"><summary>Use the Final Boss Room controls</summary><div>
      <p>After you mark any realms completed, the finale shows their bosses plus <strong>Hoopa</strong>. With one to three realms completed, <strong>Show All Bosses</strong> lets you inspect the others without changing the level bonus. With no realms marked, all bosses are shown for reference. With all four completed, all are relevant. In both cases the toggle is checked and disabled.</p>
      <p>The boss buttons jump to the matching section and briefly highlight it in that boss&rsquo;s color. A shortcut also reopens a collapsed section. The four elemental boss cards have individual <strong>up/down arrow</strong> controls to collapse or expand them; Hoopa stays open. The boss buttons also highlight the section you are reading as you scroll.</p>
-     <p>Choose <strong>Boss Round (Level Offset)</strong> to update the team heading, available team data and levels. The status card shows the total bonus and its two parts. For example, two completed realms and Round 2 give <strong>+10 +10 = +20 levels</strong>.</p>
-     <p><strong>The four elemental boss teams are test examples, not confirmed battle teams.</strong> Each warning names its boss. Hoopa&rsquo;s unfinished entry is also a placeholder.</p>
+     <p>Choose <strong>Boss Round (Level Offset)</strong> to update the team levels. The status card shows the total bonus and its two parts. For example, two completed realms and Round 2 give <strong>+10 +3 = +13 levels</strong>.</p>
     </div></details>
     <details class="guide-details"><summary>Saved progress and starting a new run</summary><div>
      <p>When browser storage is available, the app remembers your completion order, manual offsets, boss round, Show All Bosses setting, collapsed boss cards and overall Details preference. It also reopens the last realm and room you viewed, including boss rooms and the selected final boss.</p>
@@ -1894,7 +1871,7 @@ section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
      <div class="guide-mini-card"><b>During the run</b><p>Check each room&rsquo;s directions and mark completed realms in order.</p></div>
      <div class="guide-mini-card"><b>At the finale</b><p>Check the completed-realms bonus and choose the current boss round.</p></div>
     </div>
-    <div class="guide-callout"><p><strong>A note about accuracy:</strong> access and reward advice is linked to wiki or forum sources. Room directions, encounter lists and the three-round level rules come from the scouting notes supplied with this app. Some final-boss teams are still placeholders. Follow the game when it differs from an older guide. <a href="#guide-sources">See source notes.</a></p></div>
+    <div class="guide-callout"><p><strong>A note about accuracy:</strong> access and reward advice is linked to wiki or forum sources. Room directions, encounter lists, final-boss teams and the three-round level rules come from the scouting notes supplied with this app. Follow the game when it differs from an older guide. <a href="#guide-sources">See source notes.</a></p></div>
    </section>
 
    <section class="guide-section" id="guide-unlock">
@@ -1975,21 +1952,20 @@ section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
      <figcaption>Orientation reference from scouting notes &middot; schematic, not an in-game map.</figcaption>
     </figure>
     <p>Select the appropriate <strong>Boss Round (Level Offset)</strong> before reading a team. Boss shortcuts jump to and highlight their section; the four elemental boss cards can be collapsed independently, while Hoopa stays open.</p>
-    <div class="guide-callout guide-warning"><p><strong>The four elemental boss teams are examples, not their real battle teams.</strong> They demonstrate the layout and level bonuses; Groudon also demonstrates changes between rounds. Hoopa&rsquo;s unfinished entry is a placeholder too. Do not use these examples to plan a real battle.</p></div>
     <div class="guide-action-group"><button type="button" class="guide-action" data-guide-final>Open Final Boss Room &rarr;</button></div>
    </section>
 
    <section class="guide-section" id="guide-levels">
     <span class="guide-eyebrow">06 &middot; Understanding the displayed levels</span>
     <h2>Realm and round bonuses add together</h2>
-    <p><strong>Realms completed (Level Offset)</strong> keeps track of the level increase for your run. While you explore, it follows the selected realm&rsquo;s place in your route: first, second, third or fourth adds <strong>+0, +10, +20 or +30 levels</strong>. Completed realms keep their original place; an unfinished realm uses the next place in your run. In the Final Boss Room, it uses the <strong>number of realms completed</strong> instead, then adds the bonus for your selected boss round: <strong>+0, +10 or +20 levels</strong>.</p>
+    <p><strong>Realms completed (Level Offset)</strong> keeps track of the level increase for your run. While you explore, it follows the selected realm&rsquo;s place in your route: first, second, third or fourth adds <strong>+0, +10, +20 or +30 levels</strong>. Completed realms keep their original place; an unfinished realm uses the next place in your run. In the Final Boss Room, it uses the <strong>number of realms completed</strong> instead, then adds the bonus for your selected boss round: <strong>+0, +3 or +6 levels</strong>.</p>
     <div class="guide-formula">Final-room level = round-one base level + completed-realms bonus + boss-round bonus</div>
     <table class="guide-table">
      <caption class="guide-compass-label">Total bonus above a round-one base level</caption>
      <thead><tr><th scope="col">Completed realms</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">Round 3</th></tr></thead>
-     <tbody><tr><td>1 realm</td><td>+0</td><td>+10</td><td>+20</td></tr><tr><td>2 realms</td><td>+10</td><td>+20</td><td>+30</td></tr><tr><td>3 realms</td><td>+20</td><td>+30</td><td>+40</td></tr><tr><td>4 realms</td><td>+30</td><td>+40</td><td>+50</td></tr></tbody>
+     <tbody><tr><td>1 realm</td><td>+0</td><td>+3</td><td>+6</td></tr><tr><td>2 realms</td><td>+10</td><td>+13</td><td>+16</td></tr><tr><td>3 realms</td><td>+20</td><td>+23</td><td>+26</td></tr><tr><td>4 realms</td><td>+30</td><td>+33</td><td>+36</td></tr></tbody>
     </table>
-    <p><strong>Worked example:</strong> a round-one base level of 40 becomes 50, 60 and 70 over the three rounds after two completed realms. The status card shows the total and separates the two bonuses.</p>
+    <p><strong>Worked example:</strong> a round-one base level of 30 becomes 40, 43 and 46 over the three rounds after two completed realms. The status card shows the total and separates the two bonuses.</p>
    </section>
 
    <section class="guide-section" id="guide-perks">
@@ -2049,7 +2025,7 @@ section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
      <div class="guide-source"><span class="guide-source-label">[6] Creator</span><a href="https://pokemonrevolution.net/forum/topic/224101-halloween-event-quest-guides-2024-updated/" target="_blank" rel="noopener noreferrer">Jadeash &mdash; Halloween quest video index</a><p>Creator-posted Arche Valley unlock video link, added in the 24 October 2024 update.</p></div>
      <div class="guide-source"><span class="guide-source-label">[7] Wiki</span><a href="https://wiki.pokemonrevolution.net/index.php?title=Hoopa" target="_blank" rel="noopener noreferrer">PRO Wiki &mdash; Hoopa</a><p>Confined and Unbound form types, plus the Arche Valley obtainability link. This does not establish the dungeon boss&rsquo;s moves or team.</p></div>
      <div class="guide-source"><span class="guide-source-label">Video dates</span><a href="#guide-videos">Dated videos and playlist</a><p>The five upload dates and the playlist&rsquo;s May 2025 date were supplied by the guide maintainer. They were not independently confirmed from YouTube in this review. Additional searches did not produce a new dungeon video that could be verified; the collection is not exhaustive.</p></div>
-     <div class="guide-source"><span class="guide-source-label">Scouting notes</span><a href="#scouting">This app&rsquo;s Scouting List</a><p>The supplied scouting data provides realm names, minion teams, directions, suggested counters, boss locations and level rules. The how-to section describes the app&rsquo;s actual controls. Example boss teams stay clearly marked; they are not confirmed in-game teams.</p></div>
+     <div class="guide-source"><span class="guide-source-label">Scouting notes</span><a href="#scouting">This app&rsquo;s Scouting List</a><p>The supplied scouting data provides realm names, minion teams, directions, suggested counters, boss locations and level rules. The how-to section describes the app&rsquo;s actual controls. Final Boss Room teams and levels come from the same scouting notes.</p></div>
     </div>
     <div class="guide-callout"><p><strong>Still to verify:</strong> complete puzzle solutions, real final-boss teams and moves, patch-specific restrictions, and a full reward table. Use the linked walkthroughs and current in-game dialogue for details that are not documented here.</p></div>
    </section>
@@ -2080,13 +2056,13 @@ section.boss-room-card{container-type:inline-size;padding:16px 18px 18px}
   <p>While exploring, completed realms keep their original order and an unfinished realm is treated as the next one. In the Final Boss Room, 1, 2, 3 or 4 completed realms adds <strong>+0, +10, +20 or +30 levels</strong>. Your boss-round bonus is added on top.</p>
 </div>
 <div class="app-tooltip" id="bossRoundTooltip" role="tooltip" hidden>
-  <p><strong>Choose the round you are currently fighting.</strong> Round 1 adds no extra levels, Round 2 adds <strong>10</strong>, and Round 3 adds <strong>20</strong>.</p>
-  <p>This is added to your completed-realms bonus for every boss and its minions. For example, <strong>2 completed realms + Round 2 = +20 levels</strong>. Changing the round updates the displayed teams and levels; it does not change which realms you completed.</p>
+  <p><strong>Choose the round you are currently fighting.</strong> Round 1 adds no extra levels, Round 2 adds <strong>3</strong>, and Round 3 adds <strong>6</strong>.</p>
+  <p>This is added to your completed-realms bonus for every boss and its minions. For example, <strong>2 completed realms + Round 2 = +13 levels</strong>. Changing the round updates the displayed teams and levels; it does not change which realms you completed.</p>
 </div>
 <div class="app-tooltip" id="statRealmsTooltip" role="tooltip" hidden><p><strong>4 elemental realms:</strong> Fire, Water, Psychic and Steel. The Final Boss Room is separate.</p></div>
 <div class="app-tooltip" id="statRoomsTooltip" role="tooltip" hidden><p><strong>11 rooms in each realm:</strong> 10 regular rooms and 1 realm Boss Room. The shared Final Boss Room is separate.</p></div>
-<div class="app-tooltip" id="statMinionsTooltip" role="tooltip" hidden><p><strong>307 recorded minion encounters</strong> across the four elemental realms. Each minion has its own team. Boss test teams are not included.</p></div>
-<div class="app-tooltip" id="statPokemonTooltip" role="tooltip" hidden><p><strong>753 Pok&eacute;mon entries</strong> in the recorded minion teams. Repeated species count separately; this is not a count of unique species. Boss test teams are not included.</p></div>
+<div class="app-tooltip" id="statMinionsTooltip" role="tooltip" hidden><p><strong>307 recorded minion encounters</strong> across the four elemental realms. Each minion has its own team. Boss Room and Final Boss Room teams are not included.</p></div>
+<div class="app-tooltip" id="statPokemonTooltip" role="tooltip" hidden><p><strong>753 Pok&eacute;mon entries</strong> in the recorded minion teams. Repeated species count separately; this is not a count of unique species. Boss Room and Final Boss Room teams are not included.</p></div>
 
 <div class="app-tooltip tooltip-brief" id="hoverHelpTooltip" role="tooltip" hidden></div>
 <button type="button" class="guide-back-top" id="guideBackTop" aria-label="Back to top" title="Back to top" tabindex="-1" aria-hidden="true">
@@ -2131,99 +2107,44 @@ const detailOverrides=new Map();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const POKEMON_DEX={
- 'Aegislash':681,'Alakazam':65,'Sharpedo':319,'Metagross':376,'Aggron':306,'Arcanine':59,'Banette':354,'Blaziken':257,'Beheeyem':606,'Bronzong':437,'Camerupt':323,'Chimecho':358,'Clawitzer':693,'Claydol':344,'Cloyster':91,'Crawdaunt':342,'Crobat':169,'Darmanitan':555,'Dialga':483,'Gardevoir':282,'Golbat':42,'Golem':76,'Graveler':75,'Groudon':383,'Gyarados':130,'Heatmor':631,'Hoopa':10086,'Houndoom':229,'Jellicent':593,'Jynx':124,'Kingdra':230,'Klefki':707,'Kyogre':382,'Lapras':131,'Lunatone':337,'Magcargo':219,'Magmortar':467,'Magnezone':462,'Mawile':303,'Milotic':350,'Mismagius':429,'Mr. Mime':122,'Ninetales':38,'Octillery':224,'Palkia':484,'Politoed':186,'Probopass':476,'Rapidash':78,'Relicanth':369,'Reuniclus':579,'Rhyperior':464,'Sigilyph':561,'Skarmory':227,'Solrock':338,'Starmie':121,'Steelix':208,'Tentacruel':73,'Torkoal':324
+ 'Aegislash':681,'Alakazam':65,'Sharpedo':319,'Metagross':376,'Aggron':306,'Arcanine':59,'Banette':354,'Blaziken':257,'Beheeyem':606,'Bronzong':437,'Camerupt':323,'Chimecho':358,'Clawitzer':693,'Claydol':344,'Cloyster':91,'Crawdaunt':342,'Crobat':169,'Darmanitan':555,'Dialga':483,'Gardevoir':282,'Golbat':42,'Golem':76,'Graveler':75,'Groudon':383,'Gyarados':130,'Heatmor':631,'Hoopa':10086,'Hoopa Unbound':10086,'Mega Camerupt':10087,'Mega Sharpedo':10070,'Mega Alakazam':10037,'Mega Metagross':10076,'Houndoom':229,'Jellicent':593,'Jynx':124,'Kingdra':230,'Klefki':707,'Kyogre':382,'Lapras':131,'Lunatone':337,'Magcargo':219,'Magmortar':467,'Magnezone':462,'Mawile':303,'Milotic':350,'Mismagius':429,'Mr. Mime':122,'Ninetales':38,'Octillery':224,'Palkia':484,'Politoed':186,'Probopass':476,'Rapidash':78,'Relicanth':369,'Reuniclus':579,'Rhyperior':464,'Sigilyph':561,'Skarmory':227,'Solrock':338,'Starmie':121,'Steelix':208,'Tentacruel':73,'Torkoal':324
 };
 const SPRITE_ROOT='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 function spriteUrl(name){const id=POKEMON_DEX[name];return id?`${SPRITE_ROOT}${id}.png`:''}
 function spriteImg(name,cls='mon-sprite'){const url=spriteUrl(name);return url?`<img class="${cls}" src="${url}" alt="${esc(name==='Hoopa'?'Hoopa Unbound':name)}" loading="lazy">`:`<span class="mon-sprite-fallback" aria-hidden="true">?</span>`}
 function ordinal(n){return n===1?'1st':n===2?'2nd':n===3?'3rd':'4th'}
 function offset(){return (state.position-1)*10}
-function bossRoundOffset(){return (state.bossRound-1)*10}
+// Levels added by each Boss Round, matching the scouted Final Boss Room levels.
+const FINAL_ROUND_BONUS=[0,3,6];
+function bossRoundOffset(){return FINAL_ROUND_BONUS[state.bossRound-1]}
 function finalBossOffset(){return offset()+bossRoundOffset()}
-function finalBossLevel(baseLevel,baseRound=1){
- return baseLevel+offset()+(state.bossRound-baseRound)*10;
-}
 
-// TEST DATA ONLY: these are not the actual elemental boss teams.
-// members[].base_level is a round-one level. Replacement base_level is the
-// starting level IN THAT ROUND, before the completed-realms bonus.
-// Replacements carry forward into later rounds, gaining +10 each round.
-// Add other bosses here using the same structure when their teams are known.
-const FINAL_BOSS_TEAMS={
- Groudon:{
-  testOnly:true,
-  members:[
-   {name:'Darmanitan',base_level:35},
-   {name:'Camerupt',base_level:37},
-   {name:'Magcargo',base_level:36},
-   {name:'Houndoom',base_level:39},
-   {name:'Torkoal',base_level:37},
-   {name:'Groudon',base_level:40}
-  ],
-  replacements:{
-   2:[{slot:3,name:'Golem',base_level:49}],
-   3:[{slot:2,name:'Blaziken',base_level:56}]
-  }
- },
- Kyogre:{
-  testOnly:true,
-  members:[
-   {name:'Gyarados',base_level:39},
-   {name:'Milotic',base_level:37},
-   {name:'Kingdra',base_level:38},
-   {name:'Lapras',base_level:37},
-   {name:'Cloyster',base_level:36},
-   {name:'Kyogre',base_level:40}
-  ]
- },
- Palkia:{
-  testOnly:true,
-  members:[
-   {name:'Gardevoir',base_level:39},
-   {name:'Reuniclus',base_level:38},
-   {name:'Starmie',base_level:37},
-   {name:'Sigilyph',base_level:36},
-   {name:'Claydol',base_level:37},
-   {name:'Palkia',base_level:40}
-  ]
- },
- Dialga:{
-  testOnly:true,
-  members:[
-   {name:'Aegislash',base_level:39},
-   {name:'Magnezone',base_level:38},
-   {name:'Aggron',base_level:37},
-   {name:'Steelix',base_level:37},
-   {name:'Skarmory',base_level:36},
-   {name:'Dialga',base_level:40}
-  ]
- }
+// Scouted Final Boss Room teams. Levels are [Round 1, Round 2, Round 3] at the
+// first-realm offset (+0); the completed-realms offset is added on top.
+// minions[] = minion groups (first Pokemon leads); boss[] = the boss card.
+const FINAL_BOSS_ROOM={
+ Groudon:{minions:[
+  [['Darmanitan',[27,30,33]],['Rhyperior',[28,31,34]]],
+  [['Torkoal',[29,32,35],'Drought'],['Houndoom',[25,28,31]]],
+  [['Mega Camerupt',[27,30,33]]]
+ ],boss:[['Groudon',[30,33,36]]]},
+ Kyogre:{minions:[
+  [['Politoed',[29,32,35],'Drizzle'],['Kingdra',[26,29,32]]],
+  [['Lapras',[29,32,35]],['Octillery',[25,28,31]]],
+  [['Mega Sharpedo',[26,29,32]]]
+ ],boss:[['Kyogre',[30,33,36]]]},
+ Palkia:{minions:[
+  [['Mr. Mime',[29,32,35]],['Sigilyph',[26,29,32]]],
+  [['Mismagius',[27,30,33]],['Bronzong',[28,31,34]]],
+  [['Mega Alakazam',[27,30,33]]]
+ ],boss:[['Palkia',[30,33,36]]]},
+ Dialga:{minions:[
+  [['Klefki',[29,32,35]],['Aegislash',[26,29,32]]],
+  [['Probopass',[27,30,33]],['Aggron',[26,29,32]]],
+  [['Mega Metagross',[27,30,33]]]
+ ],boss:[['Dialga',[30,33,36]]]},
+ Hoopa:{minions:[],boss:[['Hoopa Unbound',[35,38,41]]]}
 };
-function finalBossMembers(name){
- const team=FINAL_BOSS_TEAMS[name];
- if(!team)return [];
- const members=team.members.map(m=>({...m,base_round:1}));
- for(let round=2;round<=state.bossRound;round++){
-  for(const replacement of team.replacements?.[round]||[]){
-   const {slot,...member}=replacement;
-   if(Number.isInteger(slot)&&slot>=0&&slot<members.length){
-    members[slot]={...member,base_round:round};
-   }
-  }
- }
- return members;
-}
-// Future boss/minion level labels can use data-boss-base-level (round one).
-// For a round-specific level, also set data-boss-base-round to its source round.
-function updateFutureBossLevels(){
- document.querySelectorAll('#main [data-boss-base-level]').forEach(el=>{
-  const base=Number(el.dataset.bossBaseLevel);
-  const baseRound=Number(el.dataset.bossBaseRound||1);
-  if(el.dataset.bossBaseLevel!==''&&Number.isFinite(base)&&Number.isInteger(baseRound)&&baseRound>=1&&baseRound<=3){
-   el.textContent=`Lv ${finalBossLevel(base,baseRound)}`;
-  }
- });
-}
 function allSearchText(r,room,e){
  const annotations=e.members.flatMap(m=>memberInfo(m).annotations.map(a=>`${a.type} ${a.name}`));
  return [r.realm,r.area,r.boss,'R'+room.number,room.description,e.label,e.team_raw,e.strategy,expandStrategy(e.strategy),e.context,e.suffix,...annotations].filter(Boolean).join(' ').toLowerCase();
@@ -2427,7 +2348,7 @@ function renderPositionControls(){
  $('#bossRoundControls').hidden=!isFinal;
  $('#bossRoundSeg').innerHTML=isFinal?Array.from({length:3},(_,i)=>{
   const round=i+1;
-  return `<button type="button" data-round="${round}" class="${round===state.bossRound?'active':''}" aria-pressed="${round===state.bossRound}">${ordinal(round)} +${i*10}</button>`;
+  return `<button type="button" data-round="${round}" class="${round===state.bossRound?'active':''}" aria-pressed="${round===state.bossRound}">${ordinal(round)} +${FINAL_ROUND_BONUS[i]}</button>`;
  }).join(''):'';
 }
 function expandStrategy(s){
@@ -2482,8 +2403,8 @@ function memberInfo(m){
  return {name:prettyPokemonName(name),annotations};
 }
 function levelHtml(m,levelOffset=offset()){
- if(m.base_level==null)return `<span class="lvl unknown">Lv ?</span>`;
- return `<span class="lvl"><span class="actual">Lv ${m.base_level+levelOffset}</span></span>`;
+ if(m.base_level==null)return `<span class="lvl unknown">Lv. ?</span>`;
+ return `<span class="lvl"><span class="actual">Lv. ${m.base_level+levelOffset}</span></span>`;
 }
 function monHtml(m,levelOffset=offset()){
  const info=memberInfo(m);
@@ -2564,31 +2485,31 @@ function renderSearch(){
 }
 const REALM_BOSS_ROOMS={
  fire:{minions:[
-  {pos:'Right',mons:[['Torkoal',24],['Houndoom',25]]},
+  {pos:'East',mons:[['Torkoal',24],['Houndoom',25]]},
   {pos:'South Mid',mons:[['Crobat',22],['Rhyperior',23],['Crobat',21]]},
-  {pos:'Left',mons:[['Ninetales',24,'Drought'],['Arcanine',26,'Intimidate']]}
+  {pos:'West',mons:[['Ninetales',24,'Drought'],['Arcanine',26,'Intimidate']]}
  ],boss:[['Camerupt',27],['Groudon',30]]},
  water:{minions:[
-  {pos:'Top Left',mons:[['Crawdaunt',22],['Crobat',21]]},
-  {pos:'Top Right',mons:[['Clawitzer',26]]},
-  {pos:'Bottom Left',mons:[['Lapras',24],['Octillery',25]]},
-  {pos:'Bottom Right',mons:[['Politoed',24,'Drizzle'],['Kingdra',26]]}
+  {pos:'North West',mons:[['Crawdaunt',22],['Crobat',21]]},
+  {pos:'North East',mons:[['Clawitzer',26]]},
+  {pos:'South West',mons:[['Lapras',24],['Octillery',25]]},
+  {pos:'South East',mons:[['Politoed',24,'Drizzle'],['Kingdra',26]]}
  ],boss:[['Sharpedo',27],['Kyogre',30]]},
  psychic:{minions:[
-  {pos:'Left',mons:[['Mismagius',22],['Bronzong',23],['Banette',21]]},
+  {pos:'West',mons:[['Mismagius',22],['Bronzong',23],['Banette',21]]},
   {pos:'South Mid',mons:[['Mr. Mime',24],['Sigilyph',26]]},
-  {pos:'Right',mons:[['Lunatone',24],['Solrock',25]]}
+  {pos:'East',mons:[['Lunatone',24],['Solrock',25]]}
  ],boss:[['Alakazam',27],['Palkia',30]]},
  steel:{minions:[
-  {pos:'Left',mons:[['Steelix',22],['Golem',23],['Aggron',21]]},
+  {pos:'West',mons:[['Steelix',22],['Golem',23],['Aggron',21]]},
   {pos:'South Mid',mons:[['Klefki',24],['Aegislash',26]]},
-  {pos:'Right',mons:[['Probopass',24],['Skarmory',25]]}
+  {pos:'East',mons:[['Probopass',24],['Skarmory',25]]}
  ],boss:[['Metagross',27],['Dialga',30]]}
 };
 function bossMonHtml(m){
  const [name,level,ability]=m;
  const tag=ability?`<div class="boss-mon-ability"><span class="mon-tag"><span class="mon-tag-kind">Ability</span>${esc(ability)}</span></div>`:'';
- return `<div class="mon"><div class="mon-top">${spriteImg(name)}<span class="n">${esc(name)}</span><span class="lvl"><span class="actual">Lv ${level+offset()}</span></span></div>${tag}</div>`;
+ return `<div class="mon"><div class="mon-top">${spriteImg(name)}<span class="n">${esc(name)}</span><span class="lvl"><span class="actual">Lv. ${level+offset()}</span></span></div>${tag}</div>`;
 }
 function bossRoomCardHtml(title,mons,leadName,cls=''){
  const head=title?`<div class="enc-lead">${spriteImg(leadName,'enc-lead-sprite')}<span class="lead">${title}</span></div>`:'';
@@ -2601,36 +2522,40 @@ function renderRealmBossRoom(r){
  const boss=d.boss.length?`<div class="boss-room-label">${spriteImg(r.boss,'boss-title-sprite')}<span>${esc(r.boss)} Boss</span></div>${bossRoomCardHtml('',d.boss,r.boss,'is-boss')}`:'';
  $('#main').innerHTML=`<div class="room-head"><div><h3 class="boss-room-title">${spriteImg(r.boss,'boss-title-sprite')}<span>Boss Room — ${esc(r.area)}</span></h3><div class="room-desc">First defeat the minions, then battle ${esc(r.boss)}.</div></div></div><section class="panel boss-room-card"><div class="boss-room-label">Minions</div><div class="boss-room-grid cols-${cols}">${minions}</div><hr class="boss-room-sep">${boss}</section>`;
 }
-function finalBossTeamHtml(name,isHoopa){
- const members=finalBossMembers(name);
- if(!members.length)return `<strong>${isHoopa?'Hoopa &mdash; details placeholder':'Placeholder Pok&eacute;mon / team'}</strong>`;
- const cards=members.map(m=>`<div class="boss-team-mon">${spriteImg(m.name)}<div class="boss-team-copy"><b>${esc(m.name)}</b><span class="boss-team-level" data-boss-base-level="${m.base_level}" data-boss-base-round="${m.base_round}">Lv ${finalBossLevel(m.base_level,m.base_round)}</span></div></div>`).join('');
- const note=FINAL_BOSS_TEAMS[name].testOnly?`<p class="boss-team-note" role="note">Test placeholders only &mdash; these Pok&eacute;mon and levels are not ${esc(name)}'s real boss team.</p>`:'';
- return `<div class="boss-team">${cards}</div>${note}`;
+function finalRoundPickerHtml(name){
+ const buttons=[1,2,3].map(n=>`<button type="button" class="final-round-btn ${n===state.bossRound?'active':''}" data-final-round="${n}" aria-pressed="${n===state.bossRound}" title="${n===state.bossRound?'Showing':'Show'} Round ${n} levels (+${FINAL_ROUND_BONUS[n-1]})">Round ${n}</button>`).join('<span class="final-round-dot" aria-hidden="true">•</span>');
+ return `<div class="final-round-picker" role="group" aria-label="${esc(name)} boss round">${buttons}</div>`;
 }
-function finalBossSection(name,subtitle,isHoopa=false){
- const text=isHoopa?`<p class="final-lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo non neque luctus consequat. Replace this text with the final Hoopa boss notes when they are ready.</p>`:'';
+function finalBossLineupHtml(name){
+ const d=FINAL_BOSS_ROOM[name];
+ if(!d)return '';
+ const round=state.bossRound-1;
+ const atRound=mons=>mons.map(([mon,levels,ability])=>[mon,levels[round],ability]);
+ const minions=d.minions.length?`<div class="boss-room-label">Minions</div><div class="boss-room-grid cols-3">${d.minions.map(g=>bossRoomCardHtml(`${esc(g[0][0])} Minion`,atRound(g),g[0][0])).join('')}</div><hr class="boss-room-sep">`:'';
+ const bosses=atRound(d.boss).map(([mon,level])=>`<div class="boss-room-label">${spriteImg(name,'boss-title-sprite')}<span>${esc(mon)} Lv. ${level+offset()}</span></div>`).join('');
+ return `<div class="final-boss-lineup">${minions}${bosses}</div>`;
+}
+const FINAL_BOSS_LOCATIONS={Groudon:'South West',Kyogre:'South East',Palkia:'North West',Dialga:'North East',Hoopa:'Center'};
+function finalBossSection(name){
+ const isHoopa=name==='Hoopa';
  const theme=`final-${name.toLowerCase()}`;
-  const location={Groudon:'South West',Kyogre:'South East',Palkia:'North West',Dialga:'North East',Hoopa:'Center'}[name];
  const collapsed=!isHoopa&&run.collapsedBosses.includes(name);
  const bodyId=`boss-${name.toLowerCase()}-body`;
  const collapseButton=isHoopa?'':`<button type="button" class="boss-collapse-toggle" data-collapse-boss="${name}" aria-controls="${bodyId}" aria-expanded="${!collapsed}" aria-label="${collapsed?'Expand':'Collapse'} ${name} section" title="${collapsed?'Expand':'Collapse'} ${name} section"><svg class="boss-collapse-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>`;
- return `<section class="panel final-boss-section ${theme} ${isHoopa?'final-hoopa':''} ${collapsed?'is-collapsed':''}" id="boss-${name.toLowerCase()}"><div class="final-boss-head">${spriteImg(name,'realm-sprite')}<div class="final-boss-title"><h3>${esc(name)} — ${esc(location)}</h3><p>${esc(subtitle)}</p></div>${collapseButton}</div><div class="boss-section-body" id="${bodyId}" ${collapsed?'hidden':''}><div class="final-boss-layout"><div class="boss-field"><span>Pokémon Team - Round ${state.bossRound}</span>${finalBossTeamHtml(name,isHoopa)}</div><div class="boss-field"><span>Suggested Pokémon &amp; Moves</span><strong>Placeholder strategy</strong></div>${text}</div></div></section>`;
+ return `<section class="panel final-boss-section ${theme} ${isHoopa?'final-hoopa':''} ${collapsed?'is-collapsed':''}" id="boss-${name.toLowerCase()}"><div class="final-boss-head">${spriteImg(name,'realm-sprite')}<div class="final-boss-title"><h3>${esc(isHoopa?'Hoopa Unbound':name)} Boss <span class="pos-note">(${esc(FINAL_BOSS_LOCATIONS[name])})</span></h3>${finalRoundPickerHtml(name)}</div>${collapseButton}</div><div class="boss-section-body" id="${bodyId}" ${collapsed?'hidden':''}>${finalBossLineupHtml(name)}</div></section>`;
 }
 function renderFinalBossRoom(){
- const bosses=[
-  ['Groudon','Fire Realm • Scorched Abyss'],
-  ['Kyogre','Water Realm • Tidal Hollow'],
-  ['Palkia','Psychic Realm • Spatial Chasm'],
-  ['Dialga','Steel Realm • Eternity Trench'],
-  ['Hoopa','Final Boss • Boss Room']
- ].filter(([name])=>visibleFinalBossNames().includes(name));
- $('#main').innerHTML=`<section class="panel boss-intro"><h2>${spriteImg('Hoopa','realm-sprite')}<span>Final Boss Room</span></h2><p>The final boss room has <strong>3 rounds</strong>. In each round, defeat the minions and bosses of the elemental realms you completed, then battle <strong>Hoopa</strong>. Repeat this order in all three rounds, with the Pok&eacute;mon getting stronger each time.</p><p>The <strong>Realms completed</strong> setting follows the realms you mark as completed. Completing 1, 2, 3 or 4 realms adds <strong>+0, +10, +20 or +30 levels</strong>. Choose your current <strong>Boss Round</strong> to add another <strong>+0, +10 or +20 levels</strong>. These increases add together and apply to every boss and its minions.</p><p>For example, completing <strong>2 realms</strong> adds <strong>10 levels</strong>. In <strong>Round 2</strong>, another 10 are added, for a total of <strong>+20 levels</strong>.</p><p>You can also choose a level offset yourself using the buttons beside the search bar. Select <strong>Use Auto</strong> to go back to the levels based on your completed realms. Change <strong>Boss Round</strong> as you progress to keep the displayed levels up to date.</p>${bossFilterHtml()}</section>${bosses.map(([name,sub])=>finalBossSection(name,sub,name==='Hoopa')).join('')}`;
- $('#main').dataset.bossRound=String(state.bossRound);
- $('#main').dataset.bossLevelOffset=String(finalBossOffset());
- $('#main').dataset.bossRealmOffset=String(offset());
- $('#main').dataset.bossRoundOffset=String(bossRoundOffset());
- updateFutureBossLevels();
+ const bosses=['Groudon','Kyogre','Palkia','Dialga','Hoopa'].filter(name=>visibleFinalBossNames().includes(name));
+ $('#main').innerHTML=`<section class="panel boss-intro"><h2>${spriteImg('Hoopa','realm-sprite')}<span>Final Boss Room</span></h2>`+
+  `<p>The Final Boss Room has <strong>3 rounds</strong>. Each round, you fight the bosses and their minions of the realms you completed, then <strong>Hoopa Unbound</strong>.</p>`+
+  `<p><strong>Two ways to fight:</strong></p>`+
+  `<ul class="boss-intro-list"><li>Battle the minions one by one, then the boss.</li>`+
+  `<li>Speak directly to a boss to fight all of its minions in a row (left to right, as listed below), followed by the boss itself.</li></ul>`+
+  `<p><strong>Levels:</strong> every level shown already includes two level offsets:</p>`+
+  `<ul class="boss-intro-list"><li><strong>Realms completed level offset</strong>: +10 levels for each completed realm after the first (1 realm +0, 2 realms +10, 3 realms +20, 4 realms +30). It updates from the realms you mark as completed.</li><li><strong>Boss Round level offset</strong>: Round 1 +0, Round 2 +3, Round 3 +6. Pick your round in any boss card below, or at the top.</li></ul>`+
+  `<p><strong>Example:</strong> 2 completed realms in Round 2 = +10 +3 = <strong>+13 level offset</strong>.</p>`+
+  `<p>Want to check other levels? Pick a realms completed level offset yourself with the buttons beside the search bar, then press <strong>Use Auto</strong> to switch back.</p>`+
+  `${bossFilterHtml()}</section>${bosses.map(name=>finalBossSection(name)).join('')}`;
 }
 function roomRouteHtml(room){
  const source=String(room.description||'').toLowerCase();
@@ -2732,6 +2657,16 @@ $('#bossRoundSeg').addEventListener('click',e=>{
  $(`#bossRoundSeg [data-round="${round}"]`)?.focus({preventScroll:true});
 });
 $('#main').addEventListener('click',e=>{
+ const roundButton=e.target.closest('[data-final-round]');
+ if(roundButton&&state.view==='final'){
+  const round=Number(roundButton.dataset.finalRound);
+  const sectionId=roundButton.closest('.final-boss-section')?.id;
+  const topBefore=roundButton.getBoundingClientRect().top;
+  if(round!==state.bossRound){state.bossRound=round;saveRunProgress();render();}
+  const same=sectionId&&document.querySelector(`#${sectionId} [data-final-round="${round}"]`);
+  if(same){window.scrollBy(0,same.getBoundingClientRect().top-topBefore);same.focus({preventScroll:true});}
+  return;
+ }
  const bossToggle=e.target.closest('[data-collapse-boss]');
  if(bossToggle){setBossCollapsed(bossToggle.dataset.collapseBoss,bossToggle.getAttribute('aria-expanded')==='true');return;}
  const all=e.target.closest('.expand-all-btn');
@@ -2768,7 +2703,7 @@ $('#main').addEventListener('change',event=>{
 // Shared custom help for info and detail controls. Selected controls retain native browser titles.
 // Body-level fixed panels cannot be clipped by the scrolling sidebar or toolbar.
 const tooltipSelector='[data-tooltip-id],[data-tooltip],[title]';
-const nativeTooltipSelector='#realmNav .realm-btn,#realmNav .realm-completion-btn,#resetRun,.show-all-bosses,.boss-collapse-toggle,.search-clear';
+const nativeTooltipSelector='.expand-all-btn,.enc-details-toggle,.final-round-btn,#realmNav .realm-btn,#realmNav .realm-completion-btn,#resetRun,.show-all-bosses,.boss-collapse-toggle,.search-clear';
 const briefTooltip=$('#hoverHelpTooltip');
 let shownTooltip=null,tooltipCloseTimer=0,tooltipPositionFrame=0;
 function normalizeTooltipTitle(element){

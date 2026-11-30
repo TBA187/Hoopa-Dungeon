@@ -15,7 +15,7 @@ The guide is a **single HTML file** (`scattered_realm_dungeon.html`). It needs n
 - **Boss Rooms:** each realm's boss room shows the minions you must defeat first, then the boss's full team.
 - **Level scaling:** pick your party position and boss round, and the levels update automatically.
 - **Search:** find any Pokémon across all realms and rooms.
-- **Final Boss Room:** a section for the Hoopa encounter (work in progress).
+- **Final Boss Room:** the minions and bosses for each realm plus Hoopa-Unbound, with levels for all three rounds.
 - **Works on any screen size:** phone, tablet and desktop.
 
 ## Usage

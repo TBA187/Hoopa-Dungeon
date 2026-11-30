@@ -9,8 +9,7 @@ A static guide in **one self-contained HTML file**: `scattered_realm_dungeon.htm
   - **~line 90:** a ~5.5 MB base64 PNG (the hero background) inside the CSS. Never read or print it. Use `Read` with `offset`/`limit` that skips it, and keep Grep output short (`-o`, or a narrow pattern).
   - **~line 2097:** `const DATA={...}` is one ~114 KB JSON line. Do not read it whole.
 - Do not re-read a file you just edited.
-- Leave `FINAL_BOSS_TEAMS` and the Final Boss Room / Hoopa placeholders alone unless asked.
-- Placeholder CSS (`.placeholder-box`, `.placeholder-stack`) is currently unused but kept for future Final Boss Room content. Keep it unless asked.
+- Placeholder CSS (`.placeholder-box`, `.placeholder-stack`) is currently unused. Keep it unless asked.
 - Do not change behaviour when refactoring. Removing CSS is only safe if a later rule with the **same selector and context** overrides it. Some classes are built dynamically (`final-${name}`, `cols-${n}`), so grep the JS before calling a class unused.
 - Do not commit unless asked.
 
@@ -40,8 +39,11 @@ Each room has `encounters[]` (minion groups). Some keys (`anomalies`, `stats`, `
 
 - `$()` and `esc()` helpers. `state` = `{view, realm, room, position, bossRound, query, detailsExpanded}`. `render()` redraws `#main`.
 - `POKEMON_DEX` (name → dex number, used for sprites). Add new Pokémon here or their sprite shows "?". `spriteImg(name, cls='mon-sprite')`.
-- `offset()` = `(state.position-1)*10`. `finalBossLevel(baseLevel, baseRound=1)`.
-- `updateFutureBossLevels()` updates any `#main [data-boss-base-level]` element to the current-round level. `data-boss-base-round` is optional.
+- `offset()` = `(state.position-1)*10` (realms-completed offset).
+- `FINAL_ROUND_BONUS=[0,3,6]` and `bossRoundOffset()` only feed the round buttons and status text. Final Boss Room levels come from the per-round arrays in `FINAL_BOSS_ROOM`.
+- Directions:
+  - Realm Boss Rooms and the Final Boss Room use compass words. `REALM_BOSS_ROOMS` `pos` and `FINAL_BOSS_LOCATIONS` are written that way.
+  - Regular rooms keep the scouting wording (left/right/up/down…) as written in `DATA`. `locationNoteLabel()` only capitalizes it.
 - `updateStickySidebarSpacing()` measures the toolbar and sets `--guide-sticky-top`.
 - Regular rooms:
   - `encHtml(e, r, room, ...)` renders a minion card.
@@ -51,8 +53,14 @@ Each room has `encounters[]` (minion groups). Some keys (`anomalies`, `stats`, `
   - Rendering goes through `bossMonHtml`, `bossRoomCardHtml(title, mons, leadName, cls)` and `renderRealmBossRoom(r)`.
   - Layout: minions 3 per row (Water: 2), a separator, then a "X Boss" title and a full-width boss card.
 - Final Boss Room:
-  - `FINAL_BOSS_TEAMS` is test-only data.
-  - Rendering goes through `finalBossTeamHtml`, `finalBossSection` and `renderFinalBossRoom`.
+  - `FINAL_BOSS_ROOM` is keyed by boss (Groudon/Kyogre/Palkia/Dialga/Hoopa). Each entry is `{minions:[[[name, [r1,r2,r3], ability?],...],...], boss:[[name, [r1,r2,r3]]]}`, with the scouted levels at offset +0.
+  - Rendering goes through `finalRoundPickerHtml`, `finalBossLineupHtml` (reuses `bossRoomCardHtml`), `finalBossSection` and `renderFinalBossRoom`.
+  - Header: the title "Groudon Boss <span class="pos-note">(South West)</span>" (Hoopa: "Hoopa Unbound Boss (Center)"). Under it are clickable Round 1/2/3 pill buttons (`finalRoundPickerHtml`) instead of a subtitle.
+  - Body:
+    - Realm sections: a "Minions" label, 3 minion cards per row, a separator, then a boss line with its sprite, e.g. "Groudon Lv. 36". Hoopa has only the boss line.
+    - The minion grid drops to 2 columns when the card is 561–740px wide, so the long "Mega …" names fit. It drops to 1 column at 560px and below.
+  - Round buttons (`[data-final-round]`) set `state.bossRound`. The click handler on `#main` keeps the clicked button in place on screen.
+- Levels always display as "Lv. N".
 
 ## Checks
 
