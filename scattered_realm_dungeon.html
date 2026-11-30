@@ -1822,7 +1822,7 @@ section.boss-intro p,.boss-intro-list{font-size:clamp(12px,.25vw + 11px,13px)}
      <li>Open <strong>Scouting List</strong>, choose a realm, then select your room from the buttons above the encounters.</li>
      <li>Read the room&rsquo;s direction note. Find your minion by its number, name and location, then check its team and suggested counters.</li>
      <li>After finishing a realm in-game, press <strong>+</strong> beside that realm. Mark each one in the order you complete it; <strong>Auto</strong> takes care of the level offset.</li>
-     <li>When you reach the <strong>Final Boss Room</strong>, choose <strong>Round 1, 2 or 3</strong> as you progress. The realm and round bonuses are added together.</li>
+     <li>When you reach the <strong>Final Boss Room</strong>, choose <strong>Round 1, 2 or 3</strong> as you progress. The realms completed and boss round level offsets are added together.</li>
     </ol>
     <details class="guide-details"><summary>Find a realm, room or Pok&eacute;mon</summary><div>
      <p>Click a realm&rsquo;s name to browse it. Use <strong>Room 1&ndash;10</strong> for regular encounters or <strong>Boss Room</strong> for that realm&rsquo;s boss. The separate <strong>Final Boss Room</strong> is the Hoopa finale; on smaller screens it shares the Realms menu.</p>
@@ -1837,14 +1837,14 @@ section.boss-intro p,.boss-intro-list{font-size:clamp(12px,.25vw + 11px,13px)}
     <details class="guide-details"><summary>Mark completed realms and choose Auto or manual levels</summary><div>
      <p>The <strong>+</strong> beside a realm becomes a checkmark when you mark it completed. Its badge shows <strong>1st realm</strong>, <strong>2nd realm</strong>, and so on. Clicking the realm name only navigates; it never marks completion.</p>
      <p>Press the checkmark to undo a completion. The remaining realms are renumbered; adding the removed realm again puts it at the end. The count above the menu shows your progress out of four.</p>
-     <p>With <strong>Auto</strong>, a completed realm keeps its recorded position. An unfinished realm uses the next position, up to fourth. For example, after Water then Steel, Water uses <strong>1st +0</strong>, Steel uses <strong>2nd +10</strong>, and an unfinished realm uses <strong>3rd +20</strong>. In the finale, those two completed realms mean <strong>2nd +10</strong> before the round bonus.</p>
+     <p>With <strong>Auto</strong>, a completed realm keeps its recorded position. An unfinished realm uses the next position, up to fourth. For example, after Water then Steel, Water uses <strong>1st +0</strong>, Steel uses <strong>2nd +10</strong>, and an unfinished realm uses <strong>3rd +20</strong>. In the finale, those two completed realms mean <strong>2nd +10</strong> before the boss round level offset.</p>
      <p>The highlighted <strong>Realms completed (Level Offset)</strong> button shows the selection being used. Choose a different button to check levels manually without changing your completion history. Manual choices are saved separately for each realm and the finale. Press <strong>Use Auto</strong> to return that view to automatic levels. Changing your completed realms clears all manual choices.</p>
      <p>In an Auto search, each result uses its own realm&rsquo;s saved or calculated position. With a manual selection active, the chosen offset applies to all search results.</p>
     </div></details>
     <details class="guide-details"><summary>Use the Final Boss Room controls</summary><div>
-     <p>After you mark any realms completed, the finale shows their bosses plus <strong>Hoopa</strong>. With one to three realms completed, <strong>Show All Bosses</strong> lets you inspect the others without changing the level bonus. With no realms marked, all bosses are shown for reference. With all four completed, all are relevant. In both cases the toggle is checked and disabled.</p>
+     <p>After you mark any realms completed, the finale shows their bosses plus <strong>Hoopa</strong>. With one to three realms completed, <strong>Show All Bosses</strong> lets you inspect the others without changing the level offset. With no realms marked, all bosses are shown for reference. With all four completed, all are relevant. In both cases the toggle is checked and disabled.</p>
      <p>The boss buttons jump to the matching section and briefly highlight it in that boss&rsquo;s color. A shortcut also reopens a collapsed section. The four elemental boss cards have individual <strong>up/down arrow</strong> controls to collapse or expand them; Hoopa stays open. The boss buttons also highlight the section you are reading as you scroll.</p>
-     <p>Choose <strong>Boss Round (Level Offset)</strong> to update the team levels. The status card shows the total bonus and its two parts. For example, two completed realms and Round 2 give <strong>+10 +3 = +13 levels</strong>.</p>
+     <p>Choose <strong>Boss Round (Level Offset)</strong> to update the team levels. The status card shows the total level offset and its two parts. For example, two completed realms and Round 2 give <strong>+10 +3 = +13 levels</strong>.</p>
     </div></details>
     <details class="guide-details"><summary>Saved progress and starting a new run</summary><div>
      <p>When browser storage is available, the app remembers your completion order, manual offsets, boss round, Show All Bosses setting, collapsed boss cards and overall Details preference. It also reopens the last realm and room you viewed, including boss rooms and the selected final boss.</p>
@@ -1869,7 +1869,7 @@ section.boss-intro p,.boss-intro-list{font-size:clamp(12px,.25vw + 11px,13px)}
     <div class="guide-mini-grid">
      <div class="guide-mini-card"><b>Before entering</b><p>Unlock the dungeon and organize your party.</p></div>
      <div class="guide-mini-card"><b>During the run</b><p>Check each room&rsquo;s directions and mark completed realms in order.</p></div>
-     <div class="guide-mini-card"><b>At the finale</b><p>Check the completed-realms bonus and choose the current boss round.</p></div>
+     <div class="guide-mini-card"><b>At the finale</b><p>Check the realms completed level offset and choose the current boss round.</p></div>
     </div>
     <div class="guide-callout"><p><strong>A note about accuracy:</strong> access and reward advice is linked to wiki or forum sources. Room directions, encounter lists, final-boss teams and the three-round level rules come from the scouting notes supplied with this app. Follow the game when it differs from an older guide. <a href="#guide-sources">See source notes.</a></p></div>
    </section>
@@ -1957,15 +1957,15 @@ section.boss-intro p,.boss-intro-list{font-size:clamp(12px,.25vw + 11px,13px)}
 
    <section class="guide-section" id="guide-levels">
     <span class="guide-eyebrow">06 &middot; Understanding the displayed levels</span>
-    <h2>Realm and round bonuses add together</h2>
-    <p><strong>Realms completed (Level Offset)</strong> keeps track of the level increase for your run. While you explore, it follows the selected realm&rsquo;s place in your route: first, second, third or fourth adds <strong>+0, +10, +20 or +30 levels</strong>. Completed realms keep their original place; an unfinished realm uses the next place in your run. In the Final Boss Room, it uses the <strong>number of realms completed</strong> instead, then adds the bonus for your selected boss round: <strong>+0, +3 or +6 levels</strong>.</p>
-    <div class="guide-formula">Final-room level = round-one base level + completed-realms bonus + boss-round bonus</div>
+    <h2>Realm and round level offsets add together</h2>
+    <p><strong>Realms completed (Level Offset)</strong> keeps track of the level increase for your run. While you explore, it follows the selected realm&rsquo;s place in your route: first, second, third or fourth adds <strong>+0, +10, +20 or +30 levels</strong>. Completed realms keep their original place; an unfinished realm uses the next place in your run. In the Final Boss Room, it uses the <strong>number of realms completed</strong> instead, then adds the level offset for your selected boss round: <strong>+0, +3 or +6 levels</strong>.</p>
+    <div class="guide-formula">Final-room level = round-one base level + realms completed offset + boss round offset</div>
     <table class="guide-table">
-     <caption class="guide-compass-label">Total bonus above a round-one base level</caption>
+     <caption class="guide-compass-label">Total level offset above a round-one base level</caption>
      <thead><tr><th scope="col">Completed realms</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">Round 3</th></tr></thead>
      <tbody><tr><td>1 realm</td><td>+0</td><td>+3</td><td>+6</td></tr><tr><td>2 realms</td><td>+10</td><td>+13</td><td>+16</td></tr><tr><td>3 realms</td><td>+20</td><td>+23</td><td>+26</td></tr><tr><td>4 realms</td><td>+30</td><td>+33</td><td>+36</td></tr></tbody>
     </table>
-    <p><strong>Worked example:</strong> a round-one base level of 30 becomes 40, 43 and 46 over the three rounds after two completed realms. The status card shows the total and separates the two bonuses.</p>
+    <p><strong>Worked example:</strong> a round-one base level of 30 becomes 40, 43 and 46 over the three rounds after two completed realms. The status card shows the total and separates the two level offsets.</p>
    </section>
 
    <section class="guide-section" id="guide-perks">
@@ -2053,11 +2053,11 @@ section.boss-intro p,.boss-intro-list{font-size:clamp(12px,.25vw + 11px,13px)}
 
 <div class="app-tooltip" id="realmsOffsetTooltip" role="tooltip" hidden>
   <p><strong>Use your run progress to set enemy levels.</strong> Mark each realm completed with its + button. Auto updates the level buttons for you; choose one yourself to check a different level, then select <strong>Use Auto</strong> to switch back.</p>
-  <p>While exploring, completed realms keep their original order and an unfinished realm is treated as the next one. In the Final Boss Room, 1, 2, 3 or 4 completed realms adds <strong>+0, +10, +20 or +30 levels</strong>. Your boss-round bonus is added on top.</p>
+  <p>While exploring, completed realms keep their original order and an unfinished realm is treated as the next one. In the Final Boss Room, 1, 2, 3 or 4 completed realms adds <strong>+0, +10, +20 or +30 levels</strong>. Your boss round level offset is added on top.</p>
 </div>
 <div class="app-tooltip" id="bossRoundTooltip" role="tooltip" hidden>
   <p><strong>Choose the round you are currently fighting.</strong> Round 1 adds no extra levels, Round 2 adds <strong>3</strong>, and Round 3 adds <strong>6</strong>.</p>
-  <p>This is added to your completed-realms bonus for every boss and its minions. For example, <strong>2 completed realms + Round 2 = +13 levels</strong>. Changing the round updates the displayed teams and levels; it does not change which realms you completed.</p>
+  <p>This is added to your realms completed level offset for every boss and its minions. For example, <strong>2 completed realms + Round 2 = +13 levels</strong>. Changing the round updates the displayed teams and levels; it does not change which realms you completed.</p>
 </div>
 <div class="app-tooltip" id="statRealmsTooltip" role="tooltip" hidden><p><strong>4 elemental realms:</strong> Fire, Water, Psychic and Steel. The Final Boss Room is separate.</p></div>
 <div class="app-tooltip" id="statRoomsTooltip" role="tooltip" hidden><p><strong>11 rooms in each realm:</strong> 10 regular rooms and 1 realm Boss Room. The shared Final Boss Room is separate.</p></div>
